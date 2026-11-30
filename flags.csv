@@ -1,0 +1,16 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S01,temp_c,2025-03-01 00:00,2025-04-11 23:50,elevation explains cold,keep,Spreadsheet rows 2-6049: Mean difference -10.04 C agrees with lapse-rate prediction -8.33 C.
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,sensor offset change,correct,"Spreadsheet rows 2986-6049: Candidate change 2025-03-21 17:20 with S03: step 6.21, score 14.4; S04: step 6.09, score 12; stable=True; subtract 6.825 from subsequent values."
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,temperature spike,exclude,Spreadsheet rows 664: Reading differs by more than 10 C in the same direction from both adjacent readings.
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,physical range,exclude,Spreadsheet rows 1608: Values outside allowed range -60 to 60.
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck sensor,exclude,Spreadsheet rows 2486-2966: Constant value 6.5 for 3 days 08:00:00.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,temperature spike,exclude,Spreadsheet rows 4743: Reading differs by more than 10 C in the same direction from both adjacent readings.
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,physical range,exclude,Spreadsheet rows 5533: Values outside allowed range -60 to 60.
+S04,rain_mm,2025-03-29 00:00,2025-04-01 23:50,possible blocked gauge,exclude,"Spreadsheet rows 4034-4609: Zero rain over 4 days with 3 wet reference days, neighbour estimated total 39.20 mm; later daily total 33.80 mm on 2025-04-02 matches possible delayed discharge."
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,rain in dry sunshine,exclude,"Spreadsheet rows 4707-4709: Rain at least 2 mm with GHI above 400, RH below 50% and no neighbour rain within one hour."
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,location mismatch,correct,"Spreadsheet rows 2-6049: GPS median is 20.454 km from metadata; replace (39.5700, -104.8957) with (39.7540, -104.8957)."
+S05,rh_pct,2025-03-07 16:30,2025-03-11 00:00,combined sensor fault,exclude,Spreadsheet rows 965-1442: Values outside allowed range 0 to 103; High RH run persisted after neighbour median fell below 90% (run median 54.00%).
+S06,all,2025-03-24 10:10,2025-04-11 17:50,clock offset,correct,Spreadsheet rows 3411-6049: GPS median offset -21599.0 s; add 6 h (recorded 2025-03-24 10:10 = 2025-03-24 16:10 UTC; corrected end 2025-04-11 23:50 UTC).
+S07,wind_kmh,2025-03-26 15:00,2025-04-11 23:50,wind calibration change,exclude,"Spreadsheet rows 3692-6049: Candidate change 2025-03-26 15:00 with S08: step -0.905, score 7.76; S03: step -0.888, score 4.52; stable=True; estimated multiplier 4.42; verify instrument model before correction."
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing observations,exclude,Between spreadsheet rows 2245 and 2246: 214 missing slots in UTC 2025-03-16 14:00 to 2025-03-18 01:30; data may remain on logger.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate records,exclude,Spreadsheet rows 5836-5979: 144 exact copied records; retain first occurrence.
