@@ -1,6 +1,6 @@
 Sarthak Bendre
-[your email]
-Video: [unlisted YouTube/Drive link]
+sarthakbendre5@gmail.com
+Video: https://drive.google.com/file/d/1wbxEAq22O8lA6qXPD-C0strPcxwrqsiN/view?usp=sharing
 Run: python checker.py <pack_folder>
 
 # Weather station network check
